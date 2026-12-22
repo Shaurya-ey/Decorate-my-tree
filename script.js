@@ -27,6 +27,35 @@ const readMessage = document.getElementById("readMessage");
 const readName = document.getElementById("readName");
 const closeButton = document.getElementById("closeButton");
 
+const pad = document.getElementById("pad")
+const pen = pad.getContext("2d");
+const clearButton = document.getElementById("clearPad");
+const readDrawing = document.getElementById("readDrawing");
+
+let isDrawing = false;
+
+pad.addEventListener("pointerdown", function(event){
+    isDrawing = true;
+    pen.beginPath();
+    pen.moveTo(event.offsetX, event.offsetY);
+});
+
+pad.addEventListener("pointermove", function(event){
+    if(isDrawing == true){
+        pen.lineTo(event.offsetX, event.offsetY);
+        pen.stroke();
+    }
+});
+
+window.addEventListener("pointerup", function(){
+    isDrawing = false;
+});
+function clearDrawing(){
+    pen.clearRect(0, 0, 240, 240);
+}
+
+clearButton.addEventListener("click", clearDrawing);
+
 let tapX = 0;
 let tapY = 0;
 let giftCount = 0;
@@ -43,6 +72,12 @@ function showGift(gift){
         readGift.src = "images/" + gift.picture;
         readMessage.textContent = gift.message;
         readName.textContent = "from " + gift.name;
+        if(gift.drawing){
+            readDrawing.src = gift.drawing;
+            readDrawing.hidden = false;
+        }else{
+            readDrawing.hidden = true;
+        }
         readBox.showModal();
     });
 
@@ -92,12 +127,14 @@ form.addEventListener("submit", function (event) {
     notebook.push({
         name: nameInput.value.trim(),
         message: messageInput.value.trim(),
+        drawing: pad.toDataURL(),
         picture: picture,
         x: tapX,
         y: tapY
     });
  
     messageInput.value = "";
+    clearDrawing();
     writeBox.close();
 });
  
