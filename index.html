@@ -2,13 +2,13 @@
 <html lang="en">
     <head>
         <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width", initial-scale="1">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>gifting tree!</title>
         <link rel="stylesheet" href="style.css">
     </head>
     <body>
         <h1>Send me messages!</h1>
-        <p id="count">0 Messages</p>
+        <p id="count">gifts: 0</p>
         <div id="tree">
             <img class="timage" src="images/tree.png" alt="xmas tree">
         </div>
@@ -23,8 +23,8 @@
                 <p>Pick a gift:</p>
                 <div id="picker">
                     <label><input type="radio" name="gift" value="gift 1.png" checked><img src="images/gift 1.png" alt="gift 1"></label>
-                    <label><input type="radio" name="gift" value="gift 2.png" checked><img src="images/gift 2.png" alt="gift 2"></label>
-                    <label><input type="radio" name="gift" value="gift 3.png" checked><img src="images/gift 3.png" alt="gift 3"></label>
+                    <label><input type="radio" name="gift" value="gift 2.png"><img src="images/gift 2.png" alt="gift 2"></label>
+                    <label><input type="radio" name="gift" value="gift 3.png"><img src="images/gift 3.png" alt="gift 3"></label>
 
                 </div>
 
@@ -36,11 +36,11 @@
 
                 <p class="note">everyone who visits this page can read your message :]</p>
 
-                <button type="submit">hanggift on tree :D</button>
+                <button type="submit">hang gift on tree :D</button>
                 <button type="button" id="formCancel" class="outline">cancel</button>
             </form>
         </dialog>
-        <dialog>
+        <dialog id="readBox">
             <img id="readGift" alt="" width="80">
             <p id="readMessage"></p>
             <p id="readName" class="note"></p>
