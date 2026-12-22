@@ -70,3 +70,8 @@ body{
     border-color:green;
     background:#e5f3e9;
 }
+.gift{
+    position:absolute;
+    width:18%;
+    transform:translate(-50%,-50%);
+}

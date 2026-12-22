@@ -77,7 +77,7 @@ cancelButton.addEventListener("click", stopPlacing);
 tree.addEventListener("click", function(event){
     if (!placing) return;
 
-    const box = tree.getBoundClientRect();
+    const box = tree.getBoundingClientRect();
     tapX = Math.round((event.clientX-box.left)/box.width*100);
     tapY = Math.round((event.clientY-box.top)/box.height*100);
 
